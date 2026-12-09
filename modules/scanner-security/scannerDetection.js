@@ -288,9 +288,9 @@ function applyScannerSafeHtmlHeaders(res, styleNonce) {
   res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
   res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
   res.setHeader(
-    "Content-Security-Policy",
-    `default-src 'none'; style-src 'nonce-${styleNonce}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
-  );
+  "Content-Security-Policy",
+  `default-src 'none'; style-src 'nonce-${styleNonce}'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
+);
 }
 
 function getScannerSafeHtmlLogFields(decryptResult, profile) {
