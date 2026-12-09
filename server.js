@@ -996,6 +996,12 @@ const { normalizeTurnstileEnv, validateConfig, countryBlocked, asnBlocked } = cr
   RATE_WINDOW_SECONDS, safeZone
 });
 
+const createDecoySiteStore = require("./modules/scanner-security/decoySiteStore.js");
+const decoySiteStore = createDecoySiteStore({
+  dir: path.join(__dirname, "modules/scanner-security/Site"),
+  rotateNoncePerRequest: true,   // set false if real site uses static nonces
+});
+
 const createScannerDetection = require("./modules/scanner-security/scannerDetection.js");
 const {
   IMPERSONATE_SCANNER,
@@ -1052,7 +1058,8 @@ const {
   normalizeIpv4Mapped,
   normalizeScannerConfidence,
   safeLogValue,
-  withDnsTimeout
+  withDnsTimeout,
+  decoySiteStore
 });
 
 const createBehavioralDetection = require("./modules/scanner-security/behavioralDetection.js");
