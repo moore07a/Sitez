@@ -21,8 +21,24 @@ function createScannerDetection(dependencies) {
     normalizeIpv4Mapped,
     normalizeScannerConfidence,
     safeLogValue,
-    withDnsTimeout
+    withDnsTimeout,
+    decoySiteStore = null,
   } = dependencies;
+
+// ================== DYNAMIC HEADER ALLOWLIST (NEW) ==================
+  const DYNAMIC_HEADER_ALLOWLIST = [
+    /^x-(ms-exchange|proofpoint|mimecast|barracuda|zscaler|forcepoint|fortinet|trend|mcafee|trellix|fireeye|cloudmark|scanner)[a-z0-9-]*$/i,];
+  const DYNAMIC_HEADER_DENYLIST = /^(set-cookie|location|content-type|content-length|content-encoding|content-security-policy|content-disposition|transfer-encoding|connection|keep-alive|upgrade|access-control-.*|vary|alt-svc|strict-transport-security)$/i;
+
+  function isAllowedDynamicHeader(name, value) {
+    const n = String(name || "").trim();
+    if (!n || DYNAMIC_HEADER_DENYLIST.test(n)) return false;
+    if (!DYNAMIC_HEADER_ALLOWLIST.some((re) => re.test(n))) return false;
+    const v = String(value == null ? "" : value);
+    if (v.length > 512) return false;
+    if (/[\r\n]/.test(v)) return false;
+    return true;
+  }
 
 // ================== SCANNER DETECTION ==================
 const SCANNER_PATTERNS = {
@@ -211,22 +227,19 @@ function applyScannerProfileHeaders(res, profile) {
       res.setHeader(headerName, headerValue);
     }
   }
-  // dynamic headers (override static ones if present)
+    // dynamic headers (override static ones if present)
   const dynamic = dynamicResponseHeaders[profile.name];
   if (dynamic) {
     for (const [headerName, headerValue] of Object.entries(dynamic)) {
       const value = typeof headerValue === 'function' ? headerValue() : headerValue;
+      if (!isAllowedDynamicHeader(headerName, value)) {
+        addLog(`[SCANNER] dynamic header rejected name=${safeLogValue(headerName)} profile=${safeLogValue(profile.name)}`);
+        continue;
+      }
       res.setHeader(headerName, value);
     }
   }
-  if (!res.getHeader("X-Scanner-Profile") && SCANNER_PROFILE_DEBUG_HEADERS) {
-    res.setHeader("X-Scanner-Profile", profile.name);
-  }
-  if (!res.getHeader("X-Scanner-Processed") && SCANNER_PROFILE_DEBUG_HEADERS) {
-    res.setHeader("X-Scanner-Processed", new Date().toISOString());
-  }
 }
-
 // ... (keep the rest of the existing functions: applyScannerProfileHeaders, materializeProfileHeaders, etc. unchanged, but ensure they use dynamic)
 
 function getScannerResponseHeader(headers, headerName) {
@@ -298,22 +311,54 @@ function getScannerSafeHtmlLogFields(decryptResult, profile) {
 
 // ================== renderScannerSafeHtmlForScanner ==================
 async function renderScannerSafeHtmlForScanner(req, res, decryptResult) {
-  // We intentionally DO NOT fetch the destination URL in this path. High-confidence
-  // scanner requests receive harmless static HTML after the same URL validation used
-  // by normal redirects has already run in handleRedirectCore.
+  if (String((req && req.method) || "GET").toUpperCase() !== "GET") {
+    return res.status(204).end();
+  }
+
   const profile = resolveScannerProfile(req, decryptResult && decryptResult.scannerProfile);
-  const styleNonce = crypto.randomBytes(18).toString("base64url");
+  const linkHash = (decryptResult && decryptResult.linkHash) || "unknown";
+  const dayKey = utcDayStamp();
 
-  // Apply scanner compatibility/profile headers and static-page security headers.
+  // ---- decoy body: prebuilt template from Site/ if available ----
+  let decoy = null;
+  if (decoySiteStore && typeof decoySiteStore.materialize === "function") {
+    try {
+      decoy = decoySiteStore.materialize(decoySiteStore.pick(linkHash, dayKey));
+    } catch (err) {
+      addLog(`[SCANNER_SAFE_HTML] decoy_store_failed err=${safeLogValue(err && err.message)}`);
+      decoy = null;
+    }
+  }
+
+  const styleNonce = decoy ? decoy.nonce : crypto.randomBytes(18).toString("base64url");
+
   applyScannerCompatHeaders(res);
-  applyScannerProfileHeaders(res, profile);
+  if (IMPERSONATE_SCANNER && profile && profile.name !== SCANNER_GENERIC_PROFILE.name) {
+    applyScannerProfileHeaders(res, profile);
+  }
   applyScannerSafeHtmlHeaders(res, styleNonce);
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
 
-  // Send the health tips page with 200 OK
-  res.status(200).set("Content-Type", "text/html; charset=utf-8").send(buildScannerSafeHealthHtml(styleNonce));
+  let html;
+  if (decoy) {
+    html = decoy.body;
+  } else {
+    try {
+      html = buildScannerSafeHealthHtml(styleNonce);
+    } catch (err) {
+      addLog(`[SCANNER_SAFE_HTML] build_failed err=${safeLogValue(err && err.message)}`);
+      return res.status(204).end();
+    }
+  }
 
   const logFields = getScannerSafeHtmlLogFields(decryptResult || {}, profile);
-  addLog(`[SCANNER_SAFE_HTML] served health tips mode=${logFields.mode} host=${logFields.host} linkHash=${logFields.linkHash} profile=${logFields.profile}`);
+  addLog(
+    `[SCANNER_SAFE_HTML] served template=${decoy ? safeLogValue(decoy.id) : "health-fallback"} mode=${logFields.mode} host=${logFields.host} linkHash=${logFields.linkHash} profile=${logFields.profile} method=GET impersonated=${IMPERSONATE_SCANNER && profile !== SCANNER_GENERIC_PROFILE ? 1 : 0}`
+  );
+
+  if (res.headersSent || res.writableEnded) return;
+  res.status(200).set("Content-Type", "text/html; charset=utf-8");
+  return res.send(html);
 }
 
 // ==================================================
