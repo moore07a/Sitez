@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Summit Capital | Financial Services</title>
+  <meta name="description" content="Professional financial advisory and wealth services.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #1a2d32;
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1160px;
+      margin: auto;
+    }
+
+    header {
+      background: #0f282c;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #c8a85c;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #d9e1e1;
+    }
+
+    .nav-btn {
+      border: 1px solid #c8a85c;
+      padding: 10px 18px;
+      color: #e4c779 !important;
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(rgba(15,40,44,.92), rgba(15,40,44,.92)),
+        linear-gradient(135deg, #173c42, #08191d);
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .label {
+      font-family: Arial, sans-serif;
+      color: #d2b669;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(50px, 7vw, 78px);
+      line-height: 1.08;
+      font-weight: normal;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-family: Arial, sans-serif;
+      max-width: 650px;
+      font-size: 18px;
+      color: #d2dddd;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #c8a85c;
+      color: #10272b;
+      padding: 14px 24px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      font-size: 42px;
+      font-weight: normal;
+      margin-bottom: 16px;
+    }
+
+    .section-heading p {
+      font-family: Arial, sans-serif;
+      color: #647377;
+    }
+
+    .services {
+      background: #f5f5f0;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 34px;
+      border-bottom: 4px solid #c8a85c;
+    }
+
+    .card h3 {
+      font-size: 23px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-family: Arial, sans-serif;
+      color: #667477;
+      font-size: 15px;
+    }
+
+    .trust {
+      background: #0f282c;
+      color: white;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .trust-item {
+      border-top: 1px solid #466064;
+      padding-top: 24px;
+    }
+
+    .trust-item h3 {
+      color: #d4b66f;
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    .trust-item p {
+      font-family: Arial, sans-serif;
+      color: #bcc9ca;
+    }
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 42px;
+      font-weight: normal;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      font-family: Arial, sans-serif;
+      color: #647377;
+      margin-bottom: 28px;
+    }
+
+    .disclaimer {
+      background: #f5f5f0;
+      padding: 25px 0;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #758084;
+      text-align: center;
+    }
+
+    footer {
+      background: #081b1f;
+      color: #9aacaf;
+      padding: 30px 0;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    @media(max-width: 850px) {
+      .nav-links {
+        display: none;
+      }
+
+      .service-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Summit <span>Capital</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Our Approach</a></li>
+        <li><a href="#contact" class="nav-btn">Speak With Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="label">Financial Advisory</div>
+
+      <h1>Confidence for your financial future.</h1>
+
+      <p>
+        Thoughtful financial strategies designed to help individuals,
+        families, and businesses plan, protect, and grow their financial resources.
+      </p>
+
+      <a href="#contact" class="btn">Schedule a Conversation</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div class="label">Our Services</div>
+      <h2>Financial guidance centered on your goals.</h2>
+      <p>
+        Personalized financial services built around clarity,
+        long-term planning, and disciplined decision-making.
+      </p>
+    </div>
+
+    <div class="service-grid">
+      <div class="card">
+        <h3>Wealth Planning</h3>
+        <p>Comprehensive strategies aligned with your financial goals and priorities.</p>
+      </div>
+
+      <div class="card">
+        <h3>Investment Advisory</h3>
+        <p>Structured investment approaches focused on risk, objectives, and time horizon.</p>
+      </div>
+
+      <div class="card">
+        <h3>Retirement Planning</h3>
+        <p>Long-term planning designed to help prepare for retirement and future income needs.</p>
+      </div>
+
+      <div class="card">
+        <h3>Business Financial Planning</h3>
+        <p>Financial strategies for business owners and growing organizations.</p>
+      </div>
+
+      <div class="card">
+        <h3>Risk Management</h3>
+        <p>Assess financial risks and develop strategies designed to strengthen resilience.</p>
+      </div>
+
+      <div class="card">
+        <h3>Estate Strategy</h3>
+        <p>Planning considerations for wealth transfer and long-term family objectives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="approach">
+  <div class="container">
+    <div class="section-heading">
+      <div class="label">Our Approach</div>
+      <h2 style="color:white;">Built on clarity, discipline, and trust.</h2>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-item">
+        <h3>Understand</h3>
+        <p>We begin by understanding your priorities, financial situation, and objectives.</p>
+      </div>
+
+      <div class="trust-item">
+        <h3>Plan</h3>
+        <p>We develop a structured financial strategy tailored to your needs.</p>
+      </div>
+
+      <div class="trust-item">
+        <h3>Review</h3>
+        <p>We periodically review your strategy and adjust as circumstances evolve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container">
+    <h2>Start a conversation about your financial goals.</h2>
+
+    <p>
+      Contact our team to discuss how we may be able to help.
+    </p>
+
+    <a href="mailto:contact@example.com" class="btn">Contact Us</a>
+  </div>
+</section>
+
+<div class="disclaimer">
+  This website is for general informational purposes only and does not constitute
+  financial, investment, tax, or legal advice.
+</div>
+
+<footer>
+  © 2026 Summit Capital. All rights reserved.
+</footer>
+
+</body>
+</html>

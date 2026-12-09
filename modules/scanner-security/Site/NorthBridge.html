@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NorthBridge Consulting</title>
+  <meta name="description" content="Strategic business consulting and advisory services.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #182230;
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1160px;
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid #e8ebef;
+      background: rgba(255,255,255,.96);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: #10253f;
+    }
+
+    .logo span {
+      color: #4777c8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #526174;
+      font-size: 14px;
+    }
+
+    .nav-btn {
+      padding: 11px 18px;
+      background: #10253f;
+      color: white !important;
+      border-radius: 5px;
+    }
+
+    .hero {
+      min-height: 83vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #f7f9fc, #edf2f8);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .label {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      color: #4777c8;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 6vw, 72px);
+      line-height: 1.08;
+      margin-bottom: 22px;
+      color: #10253f;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: #5d6978;
+      margin-bottom: 30px;
+      max-width: 650px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      background: #10253f;
+      color: white;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .hero-card {
+      background: white;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(16,37,63,.1);
+      border-radius: 10px;
+    }
+
+    .hero-card h3 {
+      margin-bottom: 15px;
+    }
+
+    .hero-card p {
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      font-size: 40px;
+      color: #10253f;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: #657184;
+    }
+
+    .services {
+      background: white;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      border: 1px solid #e6ebf0;
+      padding: 30px;
+      border-radius: 8px;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 35px rgba(0,0,0,.06);
+    }
+
+    .card h3 {
+      color: #10253f;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #657184;
+      font-size: 15px;
+    }
+
+    .approach {
+      background: #10253f;
+      color: white;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .step {
+      padding: 25px;
+      border-left: 3px solid #739ce0;
+    }
+
+    .step span {
+      color: #8fb1e8;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .step h3 {
+      margin: 10px 0;
+    }
+
+    .step p {
+      color: #c7d0da;
+    }
+
+    .cta {
+      text-align: center;
+      background: #f2f5f9;
+    }
+
+    .cta h2 {
+      font-size: 40px;
+      color: #10253f;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #657184;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      background: #0b1a2c;
+      color: #9eabba;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    @media(max-width: 850px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .service-grid,
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">NorthBridge <span>Consulting</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact" class="nav-btn">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="label">Business Advisory</div>
+
+        <h1>Clear strategy. Better decisions. Stronger results.</h1>
+
+        <p>
+          We help organizations solve complex challenges, improve performance,
+          and build practical strategies for sustainable growth.
+        </p>
+
+        <a href="#contact" class="btn">Schedule a Consultation</a>
+      </div>
+
+      <div class="hero-card">
+        <h3>Strategic Advisory</h3>
+        <p>Business transformation and operational strategy.</p>
+        <p>Market analysis and growth planning.</p>
+        <p>Organizational improvement and performance management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div class="label">What We Do</div>
+      <h2>Consulting built around measurable outcomes.</h2>
+      <p>
+        Practical guidance for organizations navigating growth, change,
+        competition, and operational complexity.
+      </p>
+    </div>
+
+    <div class="service-grid">
+      <div class="card">
+        <h3>Business Strategy</h3>
+        <p>Strategic planning, competitive positioning, and growth initiatives.</p>
+      </div>
+
+      <div class="card">
+        <h3>Operations Consulting</h3>
+        <p>Improve efficiency, processes, execution, and organizational performance.</p>
+      </div>
+
+      <div class="card">
+        <h3>Digital Transformation</h3>
+        <p>Technology and process modernization aligned with business objectives.</p>
+      </div>
+
+      <div class="card">
+        <h3>Market Research</h3>
+        <p>Market intelligence, customer analysis, and competitive insights.</p>
+      </div>
+
+      <div class="card">
+        <h3>Change Management</h3>
+        <p>Help teams and organizations execute complex transformation successfully.</p>
+      </div>
+
+      <div class="card">
+        <h3>Performance Advisory</h3>
+        <p>Develop metrics, operating models, and improvement frameworks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="container">
+    <div class="section-heading">
+      <div class="label">Our Approach</div>
+      <h2 style="color:white;">From insight to execution.</h2>
+    </div>
+
+    <div class="approach-grid">
+      <div class="step">
+        <span>01</span>
+        <h3>Understand</h3>
+        <p>We analyze your organization, market, objectives, and challenges.</p>
+      </div>
+
+      <div class="step">
+        <span>02</span>
+        <h3>Develop</h3>
+        <p>We create practical recommendations and an actionable strategy.</p>
+      </div>
+
+      <div class="step">
+        <span>03</span>
+        <h3>Execute</h3>
+        <p>We support implementation and help turn strategy into measurable results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container">
+    <h2>Let’s solve your next business challenge.</h2>
+    <p>Speak with our consulting team about your priorities.</p>
+    <a href="mailto:contact@example.com" class="btn">Contact Us</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 NorthBridge Consulting. All rights reserved.
+</footer>
+
+</body>
+</html>
