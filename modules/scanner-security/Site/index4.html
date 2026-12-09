@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier North | Architecture &amp; Interiors</title>
+  <meta name="description" content="Architecture and interior design studio working across residential and cultural projects.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231f1f1f'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Atelier North | Architecture &amp; Interiors">
+  <meta property="og:description" content="Architecture and interior design studio working across residential and cultural projects.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Helvetica, Arial, sans-serif; color: #1f1f1f; background: #fff; line-height: 1.65; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: 90%; max-width: 1200px; margin: auto; }
+
+    header { border-bottom: 1px solid #e5e5e5; position: sticky; top: 0; background: rgba(255,255,255,.97); z-index: 1000; }
+    nav { min-height: 84px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 20px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; }
+    .logo span { font-weight: 300; color: #8a8a8a; }
+    .nav-links { display: flex; gap: 34px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #555; }
+    .nav-btn { border-bottom: 1px solid #1f1f1f; padding-bottom: 3px; }
+
+    .hero { padding: 140px 0 120px; }
+    .hero h1 { font-size: clamp(46px, 6.5vw, 84px); line-height: 1.02; letter-spacing: -.02em; max-width: 1000px; margin-bottom: 34px; font-weight: 700; }
+    .hero p { font-size: 19px; color: #555; max-width: 640px; margin-bottom: 36px; }
+    .btn { display: inline-block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid #1f1f1f; padding-bottom: 4px; }
+
+    section { padding: 100px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 56px; }
+    .label { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 18px; }
+    .section-heading h2 { font-size: 38px; letter-spacing: -.01em; margin-bottom: 16px; }
+    .section-heading p { color: #555; }
+
+    .work { background: #f7f7f5; }
+    .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .project { background: #fff; border: 1px solid #e5e5e5; padding: 32px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+    .project h3 { font-size: 22px; margin-bottom: 10px; font-weight: 700; }
+    .project p { color: #666; font-size: 15px; }
+    .meta { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9a9a9a; margin-top: 18px; }
+
+    .approach { background: #1f1f1f; color: #f2f2f2; }
+    .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .step h3 { font-size: 22px; margin-bottom: 12px; }
+    .step p { color: #bdbdbd; font-size: 15px; }
+    .step span { display: block; font-size: 12px; letter-spacing: .2em; color: #8a8a8a; margin-bottom: 10px; }
+
+    .cta { text-align: center; }
+    .cta h2 { font-size: 38px; margin-bottom: 16px; }
+    .cta p { color: #555; margin-bottom: 28px; }
+
+    footer { border-top: 1px solid #e5e5e5; padding: 30px 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8a8a; text-align: center; }
+
+    @media(max-width: 850px) {
+      .nav-links { display: none; }
+      .work-grid, .approach-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Atelier <span>North</span></a>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#approach">Studio</a></li>
+        <li><a href="#contact" class="nav-btn">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="label">Architecture &amp; Interiors</div>
+    <h1>Spaces shaped by light, material, and use.</h1>
+    <p>We work across residential, cultural, and adaptive-reuse projects — with a focus on clarity of form, careful detailing, and long-term durability.</p>
+    <a href="#work" class="btn">Selected Work</a>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="container">
+    <div class="section-heading">
+      <div class="label">Selected Work</div>
+      <h2>A small studio, a focused body of work.</h2>
+      <p>Each project is developed closely with the client, from first sketch to final detail.</p>
+    </div>
+    <div class="work-grid">
+      <div class="project"><div><h3>Courtyard House</h3><p>A single-storey residence organised around a planted courtyard, with deep reveals and cross-ventilation.</p></div><div class="meta">Residential · 2024</div></div>
+      <div class="project"><div><h3>Reading Room</h3><p>A small civic reading room in reclaimed brick and timber, designed for quiet and daylight.</p></div><div class="meta">Cultural · 2023</div></div>
+      <div class="project"><div><h3>Warehouse Conversion</h3><p>Adaptive reuse of a light-industrial building into studios and shared workspace.</p></div><div class="meta">Adaptive Reuse · 2023</div></div>
+      <div class="project"><div><h3>Coastal Retreat</h3><p>A compact house in weathered timber, set low into the landscape and oriented to the view.</p></div><div class="meta">Residential · 2022</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="container">
+    <div class="section-heading">
+      <div class="label" style="color:#8a8a8a;">Studio</div>
+      <h2 style="color:#fff;">How we work.</h2>
+    </div>
+    <div class="approach-grid">
+      <div class="step"><span>01</span><h3>Brief</h3><p>We start by listening — to the site, the constraints, and what the client actually needs.</p></div>
+      <div class="step"><span>02</span><h3>Design</h3><p>We develop the design iteratively, testing options in plan, section, and material.</p></div>
+      <div class="step"><span>03</span><h3>Deliver</h3><p>We stay involved through construction, with careful detailing and site oversight.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container">
+    <h2>Start a project with us.</h2>
+    <p>Tell us about your site and brief — we will arrange an initial conversation.</p>
+    <a href="mailto:studio@ateliernorth-arch.com" class="btn">Get in Touch</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Atelier North. All rights reserved.
+</footer>
+
+</body>
+</html>
