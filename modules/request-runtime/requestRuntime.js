@@ -481,7 +481,6 @@ function applyEarlyBaselineSecurityHeaders(req, res) {
   setBaselineSecurityHeaders(res, {
     permissionsPolicy: SECURITY_HEADER_VALUES.privacyPermissions
   });
-
   const isSecure = req.secure || String(req.headers["x-forwarded-proto"] || "").includes("https");
   if (isSecure && !res.getHeader("Strict-Transport-Security")) {
     res.setHeader("Strict-Transport-Security", SECURITY_HEADER_VALUES.hstsPreload);
