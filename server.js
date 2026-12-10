@@ -1363,10 +1363,12 @@ app.use((err, req, res, next) => {
 });
 
 app.use((req, res, next) => {
-  setBaselineSecurityHeaders(res, {
-    includeRobots: true,
-    permissionsPolicy: SECURITY_HEADER_VALUES.privacyPermissions
-  });
+  if (!res.getHeader("X-Robots-Tag")) {
+    res.setHeader("X-Robots-Tag", SECURITY_HEADER_VALUES.robotsNoIndex);
+  }
+  if (!res.getHeader("Permissions-Policy")) {
+    res.setHeader("Permissions-Policy", SECURITY_HEADER_VALUES.privacyPermissions);
+  }
   res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
   res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
   if (process.env.ENABLE_HSTS === "1") {
