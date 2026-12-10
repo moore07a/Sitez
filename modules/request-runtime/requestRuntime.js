@@ -483,7 +483,7 @@ function applyEarlyBaselineSecurityHeaders(req, res) {
   });
 
   const isSecure = req.secure || String(req.headers["x-forwarded-proto"] || "").includes("https");
-  if (isSecure) {
+  if (isSecure && !res.getHeader("Strict-Transport-Security")) {
     res.setHeader("Strict-Transport-Security", SECURITY_HEADER_VALUES.hstsPreload);
   }
 }
