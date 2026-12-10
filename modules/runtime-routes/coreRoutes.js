@@ -69,6 +69,7 @@ function createCoreRoutes(dependencies) {
     getNetworkPolicySnapshot = () => null,
     getPersistentTrafficMetricsSnapshot = () => null,
     getDiskAnalyticsStorageStatus = () => ({ configured: false, ready: false, backend: "disk" }),
+    getDecoyShadowSnapshot = () => ({ ok: false, error: "unavailable" }),
     handleRedirectCore,
     hash32,
     hashFirstSeg,
@@ -331,7 +332,10 @@ const handleTrafficMetrics = async (_req, res, next) => {
 
 const handleDecoyShadow = (req, res) => {
   res.setHeader("Cache-Control", "private, no-store");
-  res.json(getDecoyShadowSnapshot());
+  if (typeof getDecoyShadowSnapshot !== "function") {
+    return res.status(503).json({ ok: false, error: "decoy_shadow_unavailable" });
+  }
+  return res.json(getDecoyShadowSnapshot());
 };
 app.get("/admin/decoy-shadow", requireAdmin, handleDecoyShadow);
 if (OPTIONAL_URL_PREFIX) {
