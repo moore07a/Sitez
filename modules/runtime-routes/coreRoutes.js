@@ -328,6 +328,16 @@ const handleTrafficMetrics = async (_req, res, next) => {
     return next(error);
   }
 };
+
+const handleDecoyShadow = (req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  res.json(getDecoyShadowSnapshot());
+};
+app.get("/admin/decoy-shadow", requireAdmin, handleDecoyShadow);
+if (OPTIONAL_URL_PREFIX) {
+  app.get(withOptionalUrlPrefix("/admin/decoy-shadow"), requireAdmin, handleDecoyShadow);
+}
+  
 app.get("/admin/traffic-metrics", requireAdmin, handleTrafficMetrics);
 if (OPTIONAL_URL_PREFIX) {
   app.get(withOptionalUrlPrefix("/admin/traffic-metrics"), requireAdmin, handleTrafficMetrics);
