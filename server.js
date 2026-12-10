@@ -1713,6 +1713,11 @@ server.listen(PORT, async () => {
 
   trackIntervalHandle("logFlush", setInterval(() => flushAggregatedLogs(Date.now()), AGG_FLUSH_MS));
 
+  // Decoy shadow metrics: periodic aggregate log (every 5 min)
+  trackIntervalHandle("decoyShadowFlush", setInterval(() => {
+    try { flushDecoyShadow("periodic"); } catch (_) {}
+  }, 5 * 60 * 1000));
+  
   // Server + security summary logs
   addLog(startupSummary());
   checkTurnstileReachable();
