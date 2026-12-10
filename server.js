@@ -1039,7 +1039,9 @@ const {
   computeScannerStatsFromLogs,
   buildOpsScannerStatsForDay,
   selectScannerStatsForResponse,
-  hashUAForStats
+  hashUAForStats,
+  getDecoyShadowSnapshot,
+  flushDecoyShadow
 } = createScannerDetection({
   LOGS,
   SCANNER_FETCH_ENABLED,
@@ -1528,6 +1530,7 @@ const createCoreRoutes = require("./modules/runtime-routes/coreRoutes.js");
   getTrafficMetricsSnapshot,
   getSharedTrafficMetricsSnapshot,
   getTrafficMetricsStorageStatus,
+  getDecoyShadowSnapshot,
   handleRedirectCore,
   hash32,
   hashFirstSeg,
