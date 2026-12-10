@@ -1,6 +1,7 @@
 "use strict";
 
 const buildScannerSafeHealthHtml = require("./buildScannerSafeHealthHtml.js");
+const createDecoyShadowMetrics = require("./decoyShadowMetrics.js");
 
 function createScannerDetection(dependencies) {
   const {
@@ -25,7 +26,7 @@ function createScannerDetection(dependencies) {
     decoySiteStore = null,
   } = dependencies;
 
-// ================== DYNAMIC HEADER ALLOWLIST (NEW) ==================
+// ================== DYNAMIC HEADER ALLOWLIST ==================
   const DYNAMIC_HEADER_ALLOWLIST = [
     /^x-(ms-exchange|proofpoint|mimecast|barracuda|zscaler|forcepoint|fortinet|trend|mcafee|trellix|fireeye|cloudmark|scanner)[a-z0-9-]*$/i,];
   const DYNAMIC_HEADER_DENYLIST = /^(set-cookie|location|content-type|content-length|content-encoding|content-security-policy|content-disposition|transfer-encoding|connection|keep-alive|upgrade|access-control-.*|vary|alt-svc|strict-transport-security)$/i;
@@ -39,6 +40,12 @@ function createScannerDetection(dependencies) {
     if (/[\r\n]/.test(v)) return false;
     return true;
   }
+
+// ================== SHADOW METRICS (decoy effectiveness) ==================
+  const decoyShadow = createDecoyShadowMetrics({
+    addLog,
+    onFlush: () => {}
+  });
 
 // ================== SCANNER DETECTION ==================
 const SCANNER_PATTERNS = {
@@ -240,7 +247,6 @@ function applyScannerProfileHeaders(res, profile) {
     }
   }
 }
-// ... (keep the rest of the existing functions: applyScannerProfileHeaders, materializeProfileHeaders, etc. unchanged, but ensure they use dynamic)
 
 function getScannerResponseHeader(headers, headerName) {
   if (!headers || !headerName) return null;
@@ -315,6 +321,8 @@ async function renderScannerSafeHtmlForScanner(req, res, decryptResult) {
     return res.status(204).end();
   }
 
+  const shadowStart = Date.now();
+
   const profile = resolveScannerProfile(req, decryptResult && decryptResult.scannerProfile);
   const linkHash = (decryptResult && decryptResult.linkHash) || "unknown";
   const dayKey = utcDayStamp();
@@ -355,6 +363,25 @@ async function renderScannerSafeHtmlForScanner(req, res, decryptResult) {
   addLog(
     `[SCANNER_SAFE_HTML] served template=${decoy ? safeLogValue(decoy.id) : "health-fallback"} mode=${logFields.mode} host=${logFields.host} linkHash=${logFields.linkHash} profile=${logFields.profile} method=GET impersonated=${IMPERSONATE_SCANNER && profile !== SCANNER_GENERIC_PROFILE ? 1 : 0}`
   );
+
+  // ---- shadow metrics (additive, no behavior change) ----
+  let shadowEvent = null;
+  try {
+    shadowEvent = decoyShadow.record({
+      linkHash,
+      templateId: decoy ? decoy.id : "health-fallback",
+      profileName: (profile && profile.name) || "unknown",
+      status: "200",
+      durationMs: Date.now() - shadowStart,
+      known: isKnownScannerIp(getClientIp(req))
+    });
+  } catch (_) {}
+  if (shadowEvent) {
+    addLog(
+      `[SCANNER_SAFE_HTML_SHADOW] template=${safeLogValue(shadowEvent.templateId)} linkHash=${shadowEvent.linkHash} profile=${safeLogValue(shadowEvent.profile)} known=${shadowEvent.known} repeat=${shadowEvent.repeat} durationMs=${shadowEvent.durationMs}`
+    );
+  }
+  // -------------------------------------------------------
 
   if (res.headersSent || res.writableEnded) return;
   res.status(200).set("Content-Type", "text/html; charset=utf-8");
@@ -673,9 +700,6 @@ function buildPinnedScannerFetchUrl(parsedUrl, address) {
   return pinned.toString();
 }
 
-// (materializeProfileHeaders already exists above)
-// (applyScannerProfileHeaders now supports dynamic headers, defined earlier)
-
 function buildScannerRequestConfig(options = {}) {
   if (!SCANNER_FETCH_ENABLED && !options.force) {
     throw new Error("scanner_fetch_disabled");
@@ -874,20 +898,17 @@ function shouldServeScannerInterstitial(req) {
 
 const EXTERNAL_SCANNER_CONFIG = String(process.env.eSCANNER_CONFIG_URL || "").trim() || null;
 let dynamicScanners = [];
-let dynamicResponseHeaders = {};   // <-- NEW: stores headers from external config
+let dynamicResponseHeaders = {};
 
-// This is the function that was missing
 async function loadScannerPatterns() {
   if (EXTERNAL_SCANNER_CONFIG) {
     try {
       const response = await fetchWithRuntimeSpan("scanner_config_fetch", EXTERNAL_SCANNER_CONFIG, {}, process.env.SCANNER_CONFIG_TIMEOUT_MS || 5000);
       const data = await response.json();
 
-      // --- NEW: Convert pattern strings to RegExp objects ---
       const rawPatterns = data.patterns || data || [];
       dynamicScanners = rawPatterns
         .map(item => {
-          // If it's an array of strings, convert to RegExp with default confidence/name
           if (typeof item === 'string') {
             try {
               return {
@@ -900,7 +921,6 @@ async function loadScannerPatterns() {
               return null;
             }
           }
-          // If it's an object with a 'pattern' string, convert
           if (item && typeof item.pattern === 'string') {
             try {
               return {
@@ -914,14 +934,10 @@ async function loadScannerPatterns() {
               return null;
             }
           }
-          // If pattern is already a RegExp (unlikely from JSON), keep it
           return item;
         })
         .filter(item => item && item.pattern instanceof RegExp);
-      // -------------------------------------------------------
 
-      // Rebuild responseHeaders from the latest successful config so removed
-      // external profiles do not remain selectable with stale headers after reloads.
       const nextDynamicResponseHeaders = {};
       if (data.profiles && Array.isArray(data.profiles)) {
         for (const profile of data.profiles) {
@@ -938,7 +954,6 @@ async function loadScannerPatterns() {
   }
 }
 
-// Automatically reload the config every 10 minutes
 setInterval(loadScannerPatterns, eSCANNER_CONFIG_RELOAD_MS);
 
 function compareScannerDetections(a, b) {
@@ -962,7 +977,7 @@ function detectScannerEnhanced(req) {
   const allPatterns = [...SCANNER_PATTERNS_LIST, ...dynamicScanners];
 
   for (const scanner of allPatterns) {
-    if (!(scanner.pattern instanceof RegExp)) continue; // <-- safe guard
+    if (!(scanner.pattern instanceof RegExp)) continue;
     if (scanner.pattern.test(ua)) {
       detected.push({
         ...scanner,
@@ -1070,6 +1085,15 @@ function hashUAForStats(uaRaw) {
   }
 }
 
+function getDecoyShadowSnapshot() {
+  try { return decoyShadow.snapshot(); }
+  catch (_) { return { ok: false }; }
+}
+
+function flushDecoyShadow(reason = "manual") {
+  try { return decoyShadow.flush(reason); }
+  catch (_) { return null; }
+}
 
   return {
     IMPERSONATE_SCANNER,
@@ -1107,7 +1131,9 @@ function hashUAForStats(uaRaw) {
     computeScannerStatsFromLogs,
     buildOpsScannerStatsForDay,
     selectScannerStatsForResponse,
-    hashUAForStats
+    hashUAForStats,
+    getDecoyShadowSnapshot,
+    flushDecoyShadow
   };
 }
 
