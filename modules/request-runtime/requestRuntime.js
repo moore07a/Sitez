@@ -463,14 +463,17 @@ const SECURITY_HEADER_VALUES = Object.freeze({
 });
 
 function setBaselineSecurityHeaders(res, { includeRobots = false, permissionsPolicy } = {}) {
-  res.setHeader("Referrer-Policy", SECURITY_HEADER_VALUES.referrerPolicy);
-  res.setHeader("X-Content-Type-Options", SECURITY_HEADER_VALUES.contentTypeOptions);
-  res.setHeader("X-Frame-Options", SECURITY_HEADER_VALUES.frameOptions);
+  const setIfAbsent = (name, value) => {
+    if (value != null && !res.getHeader(name)) res.setHeader(name, value);
+  };
+  setIfAbsent("Referrer-Policy", SECURITY_HEADER_VALUES.referrerPolicy);
+  setIfAbsent("X-Content-Type-Options", SECURITY_HEADER_VALUES.contentTypeOptions);
+  setIfAbsent("X-Frame-Options", SECURITY_HEADER_VALUES.frameOptions);
   if (includeRobots) {
-    res.setHeader("X-Robots-Tag", SECURITY_HEADER_VALUES.robotsNoIndex);
+    setIfAbsent("X-Robots-Tag", SECURITY_HEADER_VALUES.robotsNoIndex);
   }
   if (permissionsPolicy) {
-    res.setHeader("Permissions-Policy", permissionsPolicy);
+    setIfAbsent("Permissions-Policy", permissionsPolicy);
   }
 }
 
