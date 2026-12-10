@@ -281,16 +281,16 @@ function resolveScannerProfile(req, explicitProfile = null) {
 function applyScannerSafeHtmlHeaders(res, styleNonce) {
   if (!res || typeof res.setHeader !== "function") return;
   res.setHeader("Cache-Control", "no-store, max-age=0");
-  res.setHeader("X-" + "Content-Type-Options", SECURITY_HEADER_VALUES.contentTypeOptions);
-  res.setHeader("Referrer-Policy", SECURITY_HEADER_VALUES.referrerPolicy);
-  res.setHeader("X-Frame-Options", SECURITY_HEADER_VALUES.frameOptions || "DENY");
-  res.setHeader("Permissions-Policy", SECURITY_HEADER_VALUES.privacyPermissions || "geolocation=(), microphone=(), camera=()");
+  if (!res.getHeader("X-Content-Type-Options")) res.setHeader("X-Content-Type-Options", SECURITY_HEADER_VALUES.contentTypeOptions);
+  if (!res.getHeader("Referrer-Policy")) res.setHeader("Referrer-Policy", SECURITY_HEADER_VALUES.referrerPolicy);
+  if (!res.getHeader("X-Frame-Options")) res.setHeader("X-Frame-Options", SECURITY_HEADER_VALUES.frameOptions || "DENY");
+  if (!res.getHeader("Permissions-Policy")) res.setHeader("Permissions-Policy", SECURITY_HEADER_VALUES.privacyPermissions || "geolocation=(), microphone=(), camera=()");
   res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
   res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
   res.setHeader(
-  "Content-Security-Policy",
-  `default-src 'none'; style-src 'nonce-${styleNonce}'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
-);
+    "Content-Security-Policy",
+    `default-src 'none'; style-src 'nonce-${styleNonce}'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
+  );
 }
 
 function getScannerSafeHtmlLogFields(decryptResult, profile) {
