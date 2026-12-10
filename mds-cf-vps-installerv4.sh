@@ -16,8 +16,8 @@ set -euo pipefail
 # =========================
 
 # ====== EDIT THESE (MINIMUM) ======
-BACKEND_URL="https://oldserver-beta-v.up.railway.app"
-CF_API_TOKEN="cfut_4WqmxX8yrUfGUJYlkHVJmgTxZTHhRU6x64Xpxpqpf4e39b9a"   # Prefer env var: export CF_API_TOKEN="..."
+BACKEND_URL="https://stote--sitez--zkqtnjzbzjbn.code.run"
+CF_API_TOKEN="cfut_nk2VW8HuKKB0W34Ju6iJplNpuLJXbn5eonCbY3Gz85e05d40"   # Prefer env var: export CF_API_TOKEN="..."
 # =================================
 
 # Optional: where to store/read domains from
@@ -574,17 +574,21 @@ server {
 
   server_tokens off;
 
-  add_header X-Content-Type-Options nosniff;
-  add_header X-Frame-Options DENY;
-  add_header Referrer-Policy strict-origin-when-cross-origin;
-
   error_page 404 /404.html;
 
   # Keep only explicit access to local 404 page.
   # All primary routes (including /) should be served by the upstream app.
-  location = /404.html { try_files /404.html =404; }
+  location = /404.html {
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    try_files /404.html =404;
+  }
 
   location ~* \\.(css|js|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|map)$ {
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
     try_files \$uri =404;
     access_log off;
     expires 1h;
